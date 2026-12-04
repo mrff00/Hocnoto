@@ -12,7 +12,7 @@ def video_to_notes(
     video_id = parse_video_id(url)
     transcript = fetch_transcript(video_id)
     cleaned = clean_transcript(transcript)
-    notes = generate_notes(cleaned, client, prompt_version)
+    notes = generate_notes(cleaned, client)
 
 
-    return video_id, notes
+    return notes
