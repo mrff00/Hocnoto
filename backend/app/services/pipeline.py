@@ -8,7 +8,7 @@ from app.services.youtube import parse_video_id
 
 def video_to_notes(
     url: str, client: LLMClient, prompt_version: str = "v2"
-    ) -> tuple[str, Notes]:
+    ) -> tuple[Notes]:
     video_id = parse_video_id(url)
     transcript = fetch_transcript(video_id)
     cleaned = clean_transcript(transcript)

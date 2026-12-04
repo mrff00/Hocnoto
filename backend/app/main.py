@@ -2,10 +2,18 @@ import os
 from dotenv import load_dotenv
 from fastapi import FastAPI
 
-load_dotenv 
+from app.api.routes.notes import router as notes_router
+
+load_dotenv()
 
 app = FastAPI(title=os.getenv("APP_NAME", "Hocnoto"))
+
+
+app.include_router(notes_router)
 
 @app.get("/api/health")
 def health():
     return {"status": "ok"}
+
+# Add an import for router to register POST response
+
