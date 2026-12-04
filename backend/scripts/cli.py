@@ -10,6 +10,8 @@ from app.services.llm.gemini import GeminiClient
 from app.services.note_generator import NotesGenerationError, generate_notes
 from app.services.transcript import TranscriptUnavailable, fetch_transcript
 from app.services.youtube import InvalidYouTubeURL, parse_video_id
+from app.services.pipeline import video_to_notes
+
 
 OUTPUT_DIR = Path("outputs")
 
@@ -57,16 +59,14 @@ def save_notes(notes: Notes, video_id: str, prompt_version: str) -> Path:
 
 
 def run(url: str, prompt_version: str, save: bool) -> str:
-    video_id = parse_video_id(url)
-    segments = fetch_transcript(video_id)
-    text = clean_transcript(segments)
-    notes = generate_notes(text, GeminiClient(), prompt_version)
+    video_id, notes = video_to_notes(url, GeminiClient(), prompt_version)
 
     output = format_notes(notes)
     if save:
         path = save_notes(notes, video_id, prompt_version)
         output += f"\n\n[saved to {path}]"
     return output
+
 
 
 def main() -> int:
