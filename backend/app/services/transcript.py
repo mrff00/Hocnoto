@@ -11,7 +11,7 @@ from youtube_transcript_api import (
 class TranscriptUnavailable(Exception):
    """Raised when a transcript cannot be retrieved for a video."""
 
-class VideoIdUnavailable(Exception):
+class VideoIdUnavailable(TranscriptUnavailable):
     """Raised when the video is not available"""
 
 
