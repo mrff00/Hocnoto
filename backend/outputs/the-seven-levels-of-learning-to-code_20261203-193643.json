@@ -1,0 +1,134 @@
+{
+  "title": "The Seven Levels of Learning to Code",
+  "overview": "The speaker outlines a seven-level progression of a software developer's career, starting from a confused beginner to a software architect. The journey emphasizes that growth is defined by a tolerance for failure and the ability to solve problems rather than just writing code.",
+  "topics": [
+    {
+      "heading": "Level 1: The Confused Beginner",
+      "explanation": "The speaker describes this stage as the initial phase of learning, characterized by frustration with basic setup and syntax errors.",
+      "subtopics": [
+        {
+          "heading": "Key Learnings",
+          "points": [
+            "Learning to troubleshoot by asking: What did I expect? What actually happened? What have I already tried?",
+            "Understanding that errors are information rather than personal failures."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Level 2: The Tutorial Addict",
+      "explanation": "The speaker explains this level as a phase where one relies heavily on following video tutorials without truly understanding how to build independently.",
+      "subtopics": [
+        {
+          "heading": "Transitioning to Independence",
+          "points": [
+            "Breaking the cycle of copying by building small, original projects.",
+            "Learning to solve individual problems rather than following a full project path."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Level 3: The Project Builder",
+      "explanation": "The speaker notes this is when a developer builds software for real users, encountering the difference between code that runs and code that survives reality.",
+      "subtopics": [
+        {
+          "heading": "Real-World Challenges",
+          "points": [
+            "Managing user input, slow loading, and browser differences.",
+            "Learning to use version control and deployment tools."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Level 4: The Junior Developer",
+      "explanation": "The speaker describes this as the first professional role, where the focus shifts to working within a team and maintaining existing codebases.",
+      "subtopics": [
+        {
+          "heading": "Professional Growth",
+          "points": [
+            "Learning that code reviews and collaboration are essential to prevent outages.",
+            "Prioritizing functional solutions over elegant code."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Level 5: The Independent Developer",
+      "explanation": "The speaker explains that at this level, developers take ownership of features and mentor others, though they must learn to overcome the pride that prevents them from asking for help.",
+      "subtopics": [
+        {
+          "heading": "Core Responsibilities",
+          "points": [
+            "Focusing on finding the right problems to solve.",
+            "Understanding that knowing when to ask for help is a sign of competence."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Level 6: The Senior Software Engineer",
+      "explanation": "The speaker defines this level by the ability to lead during crises and focus on team stability rather than just individual output.",
+      "subtopics": [
+        {
+          "heading": "Leadership",
+          "points": [
+            "Simplifying plans and preventing unnecessary features.",
+            "Managing incidents by keeping the team focused and conducting blameless reviews."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Level 7: The Software Architect",
+      "explanation": "The speaker describes this as the highest level, where the focus is on long-term system design and translating technical trade-offs for stakeholders.",
+      "subtopics": [
+        {
+          "heading": "System Design",
+          "points": [
+            "Building systems that can be operated, repaired, and improved by others.",
+            "Managing complex migrations by choosing slow, safe paths over risky, all-at-once rewrites."
+          ]
+        }
+      ]
+    }
+  ],
+  "key_concepts": [
+    {
+      "term": "Variable",
+      "definition": "A box with a name."
+    },
+    {
+      "term": "Loop",
+      "definition": "Something that repeats."
+    },
+    {
+      "term": "Function",
+      "definition": "Bundles instructions so you don't have to type them again."
+    },
+    {
+      "term": "Git",
+      "definition": "A tool that remembers your code's history."
+    },
+    {
+      "term": "Deploy",
+      "definition": "Putting a website somewhere the rest of the internet can reach."
+    },
+    {
+      "term": "Idempotency check",
+      "definition": "A way to make repeated payment requests count only once."
+    }
+  ],
+  "examples": [],
+  "summary_bullets": [
+    "Learning to code is a journey through seven levels, from beginner to architect.",
+    "The core skill at every level is finding a problem, understanding it, and learning from the result.",
+    "Beginners must learn to tolerate things not working and use errors as information.",
+    "Tutorial addiction is overcome by building small, original projects without copying.",
+    "Professional development requires collaboration, code reviews, and prioritizing user needs over clever code.",
+    "Senior engineers and architects focus on team stability, system design, and managing technical trade-offs.",
+    "Asking for help is a sign of competence, not a lack of it."
+  ],
+  "conclusion": "The speaker concludes that the journey is not a straight ladder, but a process of continuous learning where the central skill remains the same: finding a problem, understanding it, and learning what happens next."
+}
