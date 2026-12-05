@@ -1,8 +1,8 @@
 import os 
 from dotenv import load_dotenv
 from fastapi import FastAPI
-from app.exceptions.handlers import register_exception_handlers
 
+from app.exceptions.handlers import register_exception_handlers
 from app.api.routes.notes import router as notes_router
 
 load_dotenv()
