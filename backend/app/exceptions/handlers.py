@@ -7,9 +7,9 @@ from fastapi.encoders import jsonable_encoder
 
 
 # SERVICES ERRORS
-from fastapi import HTTPException 
+
 from app.services.youtube import InvalidYouTubeURL
-from app.services.transcript import TranscriptUnavailable, VideoUnavailable
+from app.services.transcript import TranscriptUnavailable, VideoIdUnavailable
 
 
 # LLM ERRORS 
@@ -33,7 +33,15 @@ def register_exception_handlers(app: FastAPI):
                 "message": str(exc)
             }
         )
-
+    @app.exception_handler(VideoIdUnavailable)
+    async def video_unavailable(request: Request, exc: VideoIdUnavailable):
+                return JSONResponse(
+                    status_code=404,
+                    content={
+                        "error": "VIDEO_UNAVAILABLE",
+                        "message": str(exc)
+                    }
+                )
     @app.exception_handler(TranscriptUnavailable)
     async def transcript_unavailable(request: Request, exc: TranscriptUnavailable):
         return JSONResponse(
@@ -53,17 +61,8 @@ def register_exception_handlers(app: FastAPI):
                 "details": jsonable_encoder(exc.errors())
             }
         )
-    @app.exception_handler(VideoUnavailable)
-    async def transcript_unavailable(request: Request, exc: TranscriptUnavailable):
-            return JSONResponse(
-                status_code=404,
-                content={
-                    "error": "VIDEO_UNAVAILABLE",
-                    "message": str(exc)
-                }
-            )
     @app.exception_handler(LLMUnavailable)
-    async def transcript_unavailable(request: Request, exc: TranscriptUnavailable):
+    async def transcript_unavailable(request: Request, exc: LLMUnavailable):
             return JSONResponse(
                     status_code=503,
                     content={
@@ -72,9 +71,9 @@ def register_exception_handlers(app: FastAPI):
                     }
                 )
     @app.exception_handler(LLMConfigError)
-    async def transcript_unavailable(request: Request, exc: TranscriptUnavailable):
+    async def transcript_unavailable(request: Request, exc: LLMConfigError):
                 return JSONResponse(
-                        status_code=401,
+                        status_code=500,
                         content={
                             "error": "AI_CONFIG_ERROR",
                             "message": str(exc)

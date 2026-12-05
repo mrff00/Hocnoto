@@ -9,7 +9,7 @@ from youtube_transcript_api import (
     RequestBlocked
 )
 
-from app.services.transcript import TranscriptUnavailable, fetch_transcript
+from app.services.transcript import TranscriptUnavailable, VideoIdUnavailable, fetch_transcript
 
 
 def make_fake_api(result=None, error=None):
