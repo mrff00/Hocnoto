@@ -1,6 +1,8 @@
 import argparse
 import json
 import sys
+import re
+from datetime import datetime
 from pathlib import Path
 
 from app.schemas.notes import Notes
@@ -10,6 +12,8 @@ from app.services.llm.gemini import GeminiClient
 from app.services.note_generator import NotesGenerationError, generate_notes
 from app.services.transcript import TranscriptUnavailable, fetch_transcript
 from app.services.youtube import InvalidYouTubeURL, parse_video_id
+from app.services.pipeline import video_to_notes
+
 
 OUTPUT_DIR = Path("outputs")
 
@@ -48,36 +52,36 @@ def format_notes(notes: Notes) -> str:
     return "\n".join(lines)
 
 
-def save_notes(notes: Notes, video_id: str, prompt_version: str) -> Path:
+def save_notes(notes: Notes) -> Path:
     OUTPUT_DIR.mkdir(exist_ok=True)
-    path = OUTPUT_DIR / f"{video_id}_{prompt_version}.json"
+    slug = re.sub(r"[^a-z0-9]+", "-", notes.title.lower()).strip("-")[:50] or "notes"
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    path = OUTPUT_DIR / f"{slug}_{stamp}.json"
     with open(path, "w", encoding="utf-8") as f:
         json.dump(notes.model_dump(), f, ensure_ascii=False, indent=2)
     return path
 
 
-def run(url: str, prompt_version: str, save: bool) -> str:
-    video_id = parse_video_id(url)
-    segments = fetch_transcript(video_id)
-    text = clean_transcript(segments)
-    notes = generate_notes(text, GeminiClient(), prompt_version)
+def run(url: str, save: bool) -> str:
+    notes = video_to_notes(url, GeminiClient())
 
     output = format_notes(notes)
     if save:
-        path = save_notes(notes, video_id, prompt_version)
-        output += f"\n\n[saved to {path}]"
+        output += f"\n\n[saved to {save_notes(notes)}]"
     return output
+
+
+
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Turn a YouTube video into study notes.")
     parser.add_argument("url", help="the YouTube video link")
-    parser.add_argument("--prompt", default="v2", help="prompt version (default: v2)")
     parser.add_argument("--save", action="store_true", help="also save the notes as JSON")
     args = parser.parse_args()
 
     try:
-        print(run(args.url, args.prompt, args.save))
+        print(run(args.url, args.save))                 
     except InvalidYouTubeURL as e:
         print(f"Invalid link: {e}", file=sys.stderr)
     except TranscriptUnavailable as e:
