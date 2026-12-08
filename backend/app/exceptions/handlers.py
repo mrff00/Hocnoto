@@ -79,5 +79,3 @@ def register_exception_handlers(app: FastAPI):
                             "message": str(exc)
                         }
                     )
-    
-    # Continue implementing your other handlers...

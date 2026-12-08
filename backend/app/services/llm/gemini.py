@@ -4,18 +4,21 @@ import time
 from dotenv import load_dotenv
 from google import genai
 from google.genai import errors, types
+from app.config import settings
 
 from app.services.llm.base import LLMClient, LLMConfigError, LLMUnavailable
 
 load_dotenv()
 
-DEFAULT_MODEL = "gemini-3.1-flash-lite"
+defaultModel = settings.gemini_model
+attempts = settings.max_attempts
+
 RETRYABLE_CODES = {429, 500, 503}
 
 
 class GeminiClient(LLMClient):
-    def __init__(self, model: str = DEFAULT_MODEL, max_attempts: int = 4):
-        key = os.getenv("GEMINI_API_KEY")
+    def __init__(self, model: str = defaultModel, max_attempts: int = int(attempts)):
+        key = settings.gemini_api_key
         if not key:
             raise LLMConfigError("GEMINI_API_KEY is missing. Add it to backend/.env.")
         self.client = genai.Client(api_key=key)
