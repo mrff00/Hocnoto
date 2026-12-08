@@ -2,12 +2,14 @@ import os
 from dotenv import load_dotenv
 from fastapi import FastAPI
 
+from app.config import settings
 from app.exceptions.handlers import register_exception_handlers
 from app.api.routes.notes import router as notes_router
 
 load_dotenv()
 
-app = FastAPI(title=os.getenv("APP_NAME", "Hocnoto"))
+
+app = FastAPI(title=settings.app_name)
 
 register_exception_handlers(app)
 
