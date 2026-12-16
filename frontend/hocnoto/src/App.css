@@ -187,10 +187,6 @@
   justify-content: center;
 }
 
-.sidebar--collapsed .sidebar-collapse {
-  display: none;
-}
-
 .sidebar--collapsed .sidebar-primary {
   align-items: center;
 }
@@ -1084,10 +1080,6 @@
 
   .sidebar--collapsed .brand-lockup {
     justify-content: flex-start;
-  }
-
-  .sidebar--collapsed .sidebar-collapse {
-    display: none;
   }
 
   .sidebar-mobile-close,

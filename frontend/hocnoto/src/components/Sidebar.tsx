@@ -120,7 +120,7 @@ export function Sidebar({
             <span className="sidebar-count">{items.length}</span>
           </div>
 
-          <label className="sidebar-search">
+          <div className="sidebar-search">
             <Icon name="search" size={15} />
             <input
               value={search}
@@ -138,7 +138,7 @@ export function Sidebar({
                 <Icon name="close" size={13} />
               </button>
             )}
-          </label>
+          </div>
 
           <div className="saved-list">
             {items.length === 0 ? (

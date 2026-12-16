@@ -117,12 +117,10 @@ function App() {
     const sorted = [...savedNotes].sort(
       (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
     );
-    const visible = view === "recent" ? sorted.slice(0, 8) : sorted;
     const query = search.trim().toLowerCase();
+    const searchable = query ? sorted : view === "recent" ? sorted.slice(0, 8) : sorted;
 
-    return query
-      ? visible.filter((item) => item.title.toLowerCase().includes(query))
-      : visible;
+    return searchable.filter((item) => item.title.toLowerCase().includes(query));
   }, [savedNotes, search, view]);
 
   function startNewNote() {
