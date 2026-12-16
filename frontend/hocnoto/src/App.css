@@ -183,6 +183,10 @@
   margin-left: 0;
 }
 
+.sidebar--collapsed .brand-symbol {
+  display: none;
+}
+
 .sidebar--collapsed .brand-lockup {
   justify-content: center;
 }
@@ -1070,6 +1074,14 @@
   .sidebar--mobile-open {
     transform: translateX(0);
     box-shadow: 14px 0 40px rgba(30, 39, 32, 0.12);
+  }
+
+  .sidebar-collapse {
+    display: none;
+  }
+
+  .sidebar--collapsed .brand-symbol {
+    display: grid;
   }
 
   .sidebar--collapsed .sidebar-brand {
