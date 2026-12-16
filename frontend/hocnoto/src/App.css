@@ -1279,3 +1279,10 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+@media (hover: none) {
+  .saved-item-delete {
+    opacity: 1;
+  }
+}
