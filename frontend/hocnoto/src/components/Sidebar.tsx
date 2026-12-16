@@ -38,6 +38,7 @@ export function Sidebar({
   onToggleCollapse,
   onCloseMobile,
 }: SidebarProps) {
+  const isCollapsed = collapsed && !mobileOpen;
   const handleNewNote = () => {
     onNewNote();
     onCloseMobile();
@@ -52,7 +53,7 @@ export function Sidebar({
     <aside
       className={
         "sidebar" +
-        (collapsed ? " sidebar--collapsed" : "") +
+        (isCollapsed ? " sidebar--collapsed" : "") +
         (mobileOpen ? " sidebar--mobile-open" : "")
       }
       aria-label="Main navigation"
@@ -62,14 +63,14 @@ export function Sidebar({
           <span className="brand-symbol">
             <Icon name="mark" size={21} />
           </span>
-          {!collapsed && <span className="brand-name">hocnoto</span>}
+          {!isCollapsed && <span className="brand-name">hocnoto</span>}
         </div>
         <button
           className="icon-button sidebar-collapse"
           type="button"
           onClick={onToggleCollapse}
-          aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-          title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
           <Icon name="panel" size={18} />
         </button>
@@ -86,8 +87,8 @@ export function Sidebar({
       <div className="sidebar-primary">
         <button className="new-note-button" type="button" onClick={handleNewNote}>
           <Icon name="plus" size={17} />
-          {!collapsed && <span>New notes</span>}
-          {collapsed && <span className="visually-hidden">New notes</span>}
+          {!isCollapsed && <span>New notes</span>}
+          {isCollapsed && <span className="visually-hidden">New notes</span>}
         </button>
 
         <nav className="primary-nav" aria-label="Library views">
@@ -95,24 +96,24 @@ export function Sidebar({
             className={"nav-link" + (view === "recent" ? " nav-link--active" : "")}
             type="button"
             onClick={() => handleViewChange("recent")}
-            title={collapsed ? "Recent" : undefined}
+            title={isCollapsed ? "Recent" : undefined}
           >
             <Icon name="clock" size={17} />
-            {!collapsed && <span>Recent</span>}
+            {!isCollapsed && <span>Recent</span>}
           </button>
           <button
             className={"nav-link" + (view === "library" ? " nav-link--active" : "")}
             type="button"
             onClick={() => handleViewChange("library")}
-            title={collapsed ? "Library" : undefined}
+            title={isCollapsed ? "Library" : undefined}
           >
             <Icon name="library" size={17} />
-            {!collapsed && <span>Library</span>}
+            {!isCollapsed && <span>Library</span>}
           </button>
         </nav>
       </div>
 
-      {!collapsed && (
+      {!isCollapsed && (
         <div className="sidebar-list-area">
           <div className="sidebar-section-heading">
             <span>{view === "recent" ? "RECENT NOTES" : "YOUR LIBRARY"}</span>
@@ -185,7 +186,7 @@ export function Sidebar({
         </div>
       )}
 
-      {collapsed && (
+      {isCollapsed && (
         <div className="collapsed-list-hint" title="Open the sidebar to browse saved notes">
           <Icon name="file" size={17} />
           <span>{items.length}</span>
@@ -194,7 +195,7 @@ export function Sidebar({
 
       <div className="sidebar-footer">
         <span className="footer-mark" />
-        {!collapsed && (
+        {!isCollapsed && (
           <div>
             <span className="footer-title">A quieter way to study</span>
             <span className="footer-subtitle">Saved on this device</span>

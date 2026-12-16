@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import type { FormEvent } from "react";
 import { Icon } from "./components/Icon";
 import { NotesDocument } from "./components/NotesDocument";
 import { Sidebar } from "./components/Sidebar";
@@ -26,7 +27,7 @@ function WelcomeWorkspace({
   loading: boolean;
   error: string | null;
   onUrlChange: (value: string) => void;
-  onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
+  onSubmit: (event: FormEvent<HTMLFormElement>) => void;
 }) {
   return (
     <div className="welcome-workspace">
@@ -145,7 +146,7 @@ function App() {
     if (activeNoteId === id) setActiveNoteId(null);
   }
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (loading) return;
 
