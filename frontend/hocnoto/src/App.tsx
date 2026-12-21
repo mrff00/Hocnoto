@@ -32,18 +32,22 @@ function WelcomeWorkspace({
   return (
     <div className="welcome-workspace">
       <div className="welcome-copy">
+        <p className="eyebrow">
+          <span /> YOUR PERSONAL STUDY SPACE
+        </p>
         <h1>
-          Prepare for exams
+          Make more of
           <br />
-          <em>correctly.</em>
+          <em>what you watch.</em>
         </h1>
         <p className="welcome-description">
-          Convierte un video de Youtube a un resumen completo
+          Turn a YouTube video into clear, structured notes you can return to
+          whenever you need them.
         </p>
       </div>
 
       <form className="url-form" onSubmit={onSubmit} noValidate>
-        <label htmlFor="youtube-url">Link de YT:</label>
+        <label htmlFor="youtube-url">YouTube video link</label>
         <div className="url-input-row">
           <span className="url-icon">
             <Icon name="youtube" size={19} />
@@ -94,8 +98,8 @@ function WelcomeWorkspace({
             <div>
               <strong>Preparing your study notes</strong>
               <span>
-                "Action is the foundational key to all success." <br></br> —
-                Pablo Picasso
+                Hocnoto is processing the video transcript and organizing the
+                key ideas.
               </span>
             </div>
           </div>
