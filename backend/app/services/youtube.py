@@ -20,14 +20,19 @@ def parse_video_id(url: str) -> str:
         video_id = parts.path.lstrip("/")
     elif parts.netloc in YOUTUBE_HOSTS:
         if parts.path != "/watch":
-            raise InvalidYouTubeURL("The link is not a watch link")
+            raise InvalidYouTubeURL(f"The link is not a watch link, we do not analyze {parts.path} videos yet.")
         ids = parse_qs(parts.query).get("v")
         if not ids:
             raise InvalidYouTubeURL("The link has no video ID")
         video_id = ids[0]
+    elif len(parts.netloc) == 0:
+            raise InvalidYouTubeURL("There is no valid URL")
     else:
         raise InvalidYouTubeURL("The link is not from YouTube")
-
+    if len(video_id) < 11: 
+        raise InvalidYouTubeURL("The link id is too short.")
+    elif len(video_id) > 11: 
+        raise InvalidYouTubeURL("The link id is too")
     if not re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id):
         raise InvalidYouTubeURL("The link does not contain a valid video ID")
     return video_id
